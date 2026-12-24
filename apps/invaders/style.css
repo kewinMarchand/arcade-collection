@@ -45,7 +45,9 @@ body.game {
   outline: 0;
   background: transparent;
   color: #eafff8;
-  font: 700 0.82rem inherit;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
   cursor: pointer;
 }
 

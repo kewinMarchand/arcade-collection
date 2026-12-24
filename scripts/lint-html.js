@@ -12,6 +12,7 @@ const IGNORE = new Set([
   'vendor',
   'test-results',
   'playwright-report',
+  'partials',
 ])
 
 /** @param {string} dir @returns {string[]} */

@@ -63,7 +63,8 @@ body {
   padding: 0 max(24px, calc(50% - 580px));
   height: 60px;
   background: rgb(7 16 24 / 88%);
-  backdrop-filter: blur(14px) saturate(1.4);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- requis par Safari < 18 */
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid #ffffff0d;
 }
@@ -476,10 +477,6 @@ body {
   margin-top: 6px;
 }
 
-.game-grid {
-  margin-top: 28px;
-}
-
 .section-title h2 {
   margin: 0;
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
@@ -520,6 +517,7 @@ body {
    11. Game Grid
    ---------------------------------------------------------- */
 .game-grid {
+  margin-top: 28px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 20px;

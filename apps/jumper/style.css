@@ -2,9 +2,6 @@
   color-scheme: dark;
 }
 
-body.game {
-}
-
 .arcade-screen canvas {
   touch-action: none;
 }
