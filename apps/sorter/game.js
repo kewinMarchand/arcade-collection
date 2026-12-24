@@ -1,4 +1,5 @@
 import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
+import { canMove, createLevel, findTarget, PALETTE_SIZE, replacePalette } from './game-logic.js'
 
 const $ = (s) => document.querySelector(s)
 
@@ -6,7 +7,7 @@ const shell = mountGameFrame({
   mount: document.getElementById('shell-mount'),
   config: {
     title: 'Sorter',
-    subtitle: 'Remplis les 3 palettes selon leur couleur imposée.',
+    subtitle: 'Remplis les palettes sans saturer la défausse.',
     renderHeader: () => {
       const options = document.createElement('div')
       options.className = 'game-options'
@@ -90,7 +91,7 @@ const shell = mountGameFrame({
           const rules = document.createElement('p')
           rules.className = 'help'
           rules.textContent =
-            'Clique un objet de la première rangée (visible) en bas : il remplit la palette correspondant à sa couleur imposée (3 éléments). Si aucune palette ne convient, il va dans un bloc de défausse. La rangée dessous est visible en transparence mais non sélectionnable.'
+            'Clique un objet de la première rangée : il rejoint la palette de sa couleur, sinon un des 5 blocs de défausse. Une palette pleine (3 objets) est remplacée par une autre couleur, qui récupère ses objets dans la défausse. Si la défausse est pleine et que plus aucun objet ne trouve sa place, la partie est perdue.'
 
           const controlsTitle = document.createElement('h3')
           controlsTitle.className = 'arcade-panel__subtitle'
@@ -177,7 +178,8 @@ let score = 0,
   palettesDone = 0,
   level = 1
 let shelves = [] // columns: array of item types, index 0 = front (selectable), index 1 = behind (dimmed/locked), rest hidden
-let palettes = [] // { requiredType: number, items: number[] } size target 3, 3 palettes with imposed colors
+let palettes = [] // { requiredType: number | null (plus de palette à venir), items: number[] }
+let queue = [] // couleurs des palettes à venir
 let discard = [] // array of item types, max 5
 let particles = [],
   rings = [],
@@ -199,16 +201,8 @@ function makeStars() {
     sp: 0.5 + Math.random() * 1.2,
   }))
 }
-function shuffle(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
 
 function setupLevel() {
-  discard = []
   particles = []
   rings = []
   floatTexts = []
@@ -216,28 +210,7 @@ function setupLevel() {
   shake = 0
   flash = 0
 
-  // 3 palettes with imposed colors
-  const typeIds = shuffle([...TYPES.keys()]).slice(0, 3)
-  palettes = typeIds.map((t) => ({ requiredType: t, items: [] }))
-
-  const paletteGroups = 6 + Math.min(level, 3) // number of complete triplets to sort (distributed among 3 imposed palettes)
-  const pool = []
-  for (let i = 0; i < paletteGroups; i++) {
-    const t = typeIds[i % typeIds.length]
-    pool.push(t, t, t)
-  }
-  shuffle(pool)
-
-  const colCount = Math.min(6 + Math.floor(level / 2), 9)
-  shelves = Array.from({ length: colCount }, () => [])
-  let idx = 0
-  // deal back-to-front so index 0 ends up being the front item
-  while (idx < pool.length) {
-    shelves[idx % colCount].push(pool[idx++])
-  }
-  // reverse each column so [0]=front, [last]=back
-  for (const col of shelves) col.reverse()
-  shelves = shelves.filter((c) => c.length > 0)
+  ;({ shelves, palettes, queue, discard } = createLevel(level))
 }
 
 function resetGame(full = true) {
@@ -342,16 +315,7 @@ function hitShelf(mx, my) {
   return -1
 }
 
-function findTargetFor(type) {
-  // 1) matching imposed-color palette with space
-  for (let i = 0; i < palettes.length; i++) {
-    const p = palettes[i]
-    if (p.requiredType === type && p.items.length < 3) return { kind: 'palette', index: i }
-  }
-  // 2) discard
-  if (discard.length < 5) return { kind: 'discard', index: discard.length }
-  return null
-}
+const board = () => ({ shelves, palettes, queue, discard })
 
 function targetPosition(target) {
   if (target.kind === 'palette') {
@@ -378,16 +342,12 @@ function tryPickup(colIndex) {
   if (!col || !col.length) return
 
   const type = col[0]
-  const target = findTargetFor(type)
+  const target = findTarget(board(), type)
   if (!target) {
     shake = 0.35
     flash = 1
     flashColor = '#ff648f'
     tone(120, 0.14, 'sawtooth', 0.045)
-    // lose if cannot place
-    state = 'over'
-    const st = $('#status')
-    if (st) st.textContent = 'Bloqué'
     return
   }
 
@@ -409,35 +369,36 @@ function tryPickup(colIndex) {
   tone(320 + type * 40, 0.05, 'triangle', 0.02)
 }
 
+function completePalette(index) {
+  const { color } = TYPES[palettes[index].requiredType]
+  const points = 40 + level * 8
+  palettesDone++
+  score += points
+  updateHud()
+  const slot = paletteSlots()[index]
+  const cx = slot.x + slot.w / 2,
+    cy = slot.y + slot.h / 2
+  addParticles(cx, cy, color, 30, 220)
+  addRing(cx, cy, color)
+  addRing(cx, cy, '#ffffff')
+  addFloat(cx, cy - 20, `+${points}`, color)
+  shake = 0.18
+  flash = 0.5
+  flashColor = '#69ffe1'
+  tone(520, 0.08, 'sine', 0.03)
+  tone(740, 0.1, 'sine', 0.03)
+  replacePalette(board(), index)
+}
+
 function onItemArrived(anim) {
   const t = anim.target
   const pos = { x: anim.tx, y: anim.ty }
   addParticles(pos.x, pos.y, TYPES[anim.type].color, 8, 90)
 
   if (t.kind === 'palette') {
-    const p = palettes[t.index]
-    if (p.items.length >= 3) {
-      // palette completed (imposed color)
-      palettesDone++
-      score += 40 + level * 8
-      updateHud()
-      const ps = paletteSlots()[t.index]
-      const cx = ps.x + ps.w / 2,
-        cy = ps.y + ps.h / 2
-      addParticles(cx, cy, TYPES[anim.type].color, 30, 220)
-      addRing(cx, cy, TYPES[anim.type].color)
-      addRing(cx, cy, '#ffffff')
-      addFloat(cx, cy - 20, `+${40 + level * 8}`, TYPES[anim.type].color)
-      shake = 0.18
-      flash = 0.5
-      flashColor = '#69ffe1'
-      tone(520, 0.08, 'sine', 0.03)
-      tone(740, 0.1, 'sine', 0.03)
-      // clear palette but keep its imposed color
-      p.items = []
-    } else {
-      tone(420 + p.items.length * 60, 0.05, 'sine', 0.018)
-    }
+    if (palettes[t.index].items.length < PALETTE_SIZE)
+      tone(420 + palettes[t.index].items.length * 60, 0.05, 'sine', 0.018)
+    while (palettes[t.index].items.length === PALETTE_SIZE) completePalette(t.index)
   } else {
     // discard placement
     addRing(pos.x, pos.y, '#a9bab8')
@@ -469,25 +430,14 @@ function checkEndConditions() {
     }, 1300)
     return
   }
-  // if still items but cannot place any front item? check if all front choices blocked
-  if (state === 'playing' && discard.length >= 5) {
-    let anyMove = false
-    for (const col of shelves) {
-      if (!col.length) continue
-      if (findTargetFor(col[0])) {
-        anyMove = true
-        break
-      }
-    }
-    if (!anyMove && shelves.some((c) => c.length > 0)) {
-      state = 'over'
-      const st = $('#status')
-      if (st) st.textContent = 'Bloqué'
-      shake = 0.35
-      flash = 1
-      flashColor = '#ff648f'
-      tone(140, 0.25, 'sawtooth', 0.05)
-    }
+  if (state === 'playing' && !canMove(board())) {
+    state = 'over'
+    const st = $('#status')
+    if (st) st.textContent = 'Bloqué'
+    shake = 0.35
+    flash = 1
+    flashColor = '#ff648f'
+    tone(140, 0.25, 'sawtooth', 0.05)
   }
 }
 
@@ -912,7 +862,8 @@ function draw(t) {
   const ps = paletteSlots()
   ps.forEach((sl, i) => {
     const p = palettes[i]
-    const color = TYPES[p.requiredType]?.color || '#69ffe1'
+    if (p.requiredType === null) return
+    const color = TYPES[p.requiredType]?.color
     const active = p.items.length > 0
     ctx.save()
     ctx.fillStyle = 'rgba(8,24,30,0.72)'
@@ -1063,7 +1014,7 @@ function draw(t) {
       sub = 'P pour reprendre'
     } else if (state === 'over') {
       title = 'BLOQUÉ'
-      sub = 'Clique ou R pour recommencer'
+      sub = 'Défausse pleine : clique ou R pour recommencer'
       ctx.fillStyle = '#ff719c'
       ctx.shadowColor = '#ff719c'
     } else if (state === 'win') {
