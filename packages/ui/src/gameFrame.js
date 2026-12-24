@@ -66,6 +66,29 @@ function createFullscreenButton(target) {
 }
 
 /**
+ * Les jeux écoutent le clavier sur window : sans ce partage, Espace et les flèches
+ * joueraient au lieu de régler l'option ou d'activer le bouton qui a le focus.
+ */
+function shareKeyboard(frame, screen) {
+  const focusGame = () => {
+    const canvas = screen.querySelector('canvas')
+    if (!canvas) return
+    if (!canvas.hasAttribute('tabindex')) canvas.tabIndex = -1
+    canvas.focus({ preventScroll: true })
+  }
+  frame.addEventListener('keydown', (e) => {
+    if (e.target.matches('select, input, button')) e.stopPropagation()
+  })
+  frame.addEventListener('click', (e) => {
+    if (e.target.closest('button')) focusGame()
+  })
+  // Réglage à la souris : les touches reviennent au jeu. Au clavier, le focus reste sur l'option.
+  frame.addEventListener('change', (e) => {
+    if (!e.target.matches(':focus-visible')) focusGame()
+  })
+}
+
+/**
  * Monte le cadre de jeu identique pour tous les jeux du monorepo.
  *
  * Structure commune (ADR-004) :
@@ -186,6 +209,7 @@ export function mountGameFrame({ mount, config }) {
   if (footerEl.childNodes.length || footerEl.textContent) frame.append(footerEl)
 
   mount.append(frame)
+  shareKeyboard(frame, screenEl)
 
   for (const panel of panels) {
     const slot = panel.side === 'left' ? left : right
