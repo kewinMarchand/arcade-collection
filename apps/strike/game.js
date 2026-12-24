@@ -1,3 +1,4 @@
+import { createAudio } from '../../packages/shared/src/audio.js'
 import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
 
 const shell = mountGameFrame({
@@ -16,12 +17,14 @@ const shell = mountGameFrame({
           wrap.append(`${label} `)
           const sel = document.createElement('select')
           sel.id = id
+          sel.dataset.testid = `strike-${id}`
           sel.setAttribute('aria-label', label)
           sel.innerHTML = inner
           wrap.appendChild(sel)
         } else {
           const input = document.createElement('input')
           input.id = id
+          input.dataset.testid = `strike-${id}`
           input.className = 'toggle'
           input.type = 'checkbox'
           // sound off by default
@@ -60,6 +63,7 @@ const shell = mountGameFrame({
             small.textContent = label
             const strong = document.createElement('strong')
             strong.id = id
+            strong.dataset.testid = `strike-${id}`
             strong.textContent = value
             wrap.append(small, strong)
             return wrap
@@ -93,6 +97,7 @@ const shell = mountGameFrame({
           const b = (id, text, cls) => {
             const btn = document.createElement('button')
             btn.id = id
+            btn.dataset.testid = `strike-${id}`
             btn.type = 'button'
             btn.textContent = text
             if (cls) btn.className = cls
@@ -112,6 +117,8 @@ const shell = mountGameFrame({
       mount: (el) => {
         const canvas = document.createElement('canvas')
         canvas.id = 'game'
+        canvas.dataset.testid = 'strike-canvas'
+        canvas.tabIndex = -1
         canvas.width = 900
         canvas.height = 600
         canvas.setAttribute('aria-label', 'Jeu Strike')
@@ -129,24 +136,7 @@ const waveEl = document.querySelector('#wave')
 const shieldEl = document.querySelector('#shield')
 const difficultyInput = document.querySelector('#difficulty')
 const soundInput = document.querySelector('#sound')
-const audio = {
-  tone: (f, d, t, v) => {
-    if (!soundInput.checked) return
-    try {
-      const c = new (window.AudioContext || window.webkitAudioContext)()
-      const o = c.createOscillator(),
-        g = c.createGain()
-      o.type = t || 'sine'
-      o.frequency.value = f
-      g.gain.setValueAtTime(v || 0.03, c.currentTime)
-      g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + d)
-      o.connect(g)
-      g.connect(c.destination)
-      o.start()
-      o.stop(c.currentTime + d)
-    } catch {}
-  },
-}
+const audio = createAudio(() => soundInput.checked)
 
 const W = canvas.width,
   H = canvas.height
@@ -213,6 +203,7 @@ function start() {
   livesEl.textContent = '3'
   waveEl.textContent = '1'
   shieldEl.textContent = '0'
+  canvas.focus({ preventScroll: true })
   audio.tone(520, 0.1, 'triangle', 0.03)
 }
 
@@ -906,7 +897,12 @@ function draw() {
 }
 
 const keys = new Set()
+document.querySelector('.game-options').addEventListener('change', (e) => {
+  // Réglage à la souris : les touches reviennent au jeu. Au clavier, le focus reste sur l'option.
+  if (!e.target.matches(':focus-visible')) canvas.focus({ preventScroll: true })
+})
 window.addEventListener('keydown', (e) => {
+  if (e.target.matches('select, input, button')) return
   const k = e.key.toLowerCase()
   if (k === 'r') {
     if (ammo < maxAmmo && !reloading) {
@@ -914,15 +910,10 @@ window.addEventListener('keydown', (e) => {
       audio.tone(220, 0.1, 'sawtooth', 0.03)
     }
   }
-  if (k === ' ') {
-    if (state === 'ready' || state === 'over') start()
-    else if (state === 'paused') {
-      state = 'playing'
-      last = performance.now()
-    }
-    e.preventDefault()
-  }
-  if (k === 'p' || k === 'escape') {
+  if (k === ' ') e.preventDefault()
+  if (e.repeat) return
+  if (k === ' ' && (state === 'ready' || state === 'over')) start()
+  else if (k === ' ' || k === 'p' || k === 'escape') {
     if (state === 'playing') {
       state = 'paused'
     } else if (state === 'paused') {
@@ -948,6 +939,7 @@ document.querySelector('#pause').onclick = () => {
   else if (state === 'paused') {
     state = 'playing'
     last = performance.now()
+    canvas.focus({ preventScroll: true })
   } else if (state === 'ready' || state === 'over') start()
 }
 document.querySelector('#restart').onclick = start
@@ -963,4 +955,3 @@ function frame(t) {
 last = performance.now()
 initStars()
 requestAnimationFrame(frame)
-start()
