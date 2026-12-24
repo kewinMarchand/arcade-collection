@@ -12,7 +12,10 @@ FPS néon : abattez les vaisseaux qui convergent vers vous.
 - Clic : tirer
 - R : recharger
 - Espace : pause / lancer
-- Premier à 0 vie = défaite
+- À chaque vague, les vaisseaux arrivent plus vite et plus souvent, jusqu'à la vague 25.
+- Un boss clôt chaque troisième vague : il revient tant qu'il n'est pas abattu.
+- Abattre un boss donne un bouclier, qui absorbe un impact (2 au maximum).
+- À 0 vie, la partie est perdue.
 
 ## Thème
 

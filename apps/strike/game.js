@@ -1,5 +1,6 @@
 import { createAudio } from '../../packages/shared/src/audio.js'
 import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
+import { bossSettings, isBossWave, SHIELD_MAX, waveSettings, waveTarget } from './game-logic.js'
 
 const shell = mountGameFrame({
   mount: document.getElementById('shell-mount'),
@@ -78,7 +79,11 @@ const shell = mountGameFrame({
           const help = document.createElement('p')
           help.className = 'help'
           help.textContent = 'Souris : viser · Clic : tirer · R : recharger · Espace : pause.'
-          panel.append(help)
+          const rules = document.createElement('p')
+          rules.className = 'help'
+          rules.textContent =
+            'Un boss clôt chaque troisième vague. L’abattre donne un bouclier, qui absorbe un impact (2 au maximum).'
+          panel.append(help, rules)
           return panel
         },
       },
@@ -143,13 +148,6 @@ const W = canvas.width,
 const CX = W / 2,
   CY = H / 2
 
-// FIX 3: Increased speeds — chill 0.018, arcade 0.028, chaos 0.045
-const DIFF = {
-  chill: { spawn: 1.6, speed: 0.018, hp: 1 },
-  arcade: { spawn: 1.1, speed: 0.028, hp: 2 },
-  chaos: { spawn: 0.7, speed: 0.045, hp: 3 },
-}
-
 let state = 'ready',
   score = 0,
   lives = 3,
@@ -169,7 +167,7 @@ let enemies = [],
 let aimX = CX,
   aimY = CY
 let waveKills = 0,
-  waveTarget = 8
+  bossDue = false
 // FIX 5: flash timer for hit effect
 let flashTimer = 0
 
@@ -196,7 +194,7 @@ function start() {
   spawnTimer = 1.2
   shake = 0
   waveKills = 0
-  waveTarget = 8
+  bossDue = false
   flashTimer = 0
   state = 'playing'
   scoreEl.textContent = '0'
@@ -225,7 +223,9 @@ function burst(x, y, color, n) {
 }
 
 function spawnEnemy() {
-  const d = DIFF[difficultyInput.value] || DIFF.arcade
+  const isBoss = bossDue
+  const settings = waveSettings(difficultyInput.value, wave)
+  const { speed, hp } = isBoss ? bossSettings(settings) : settings
 
   // FIX 1: Spread spawn across full perspective zone, biased toward edges
   // Use sign-biased random to push values toward +/-0.9 and +/-0.6
@@ -237,25 +237,39 @@ function spawnEnemy() {
   const x = edgeBias()
   const y = edgeBias() * (0.6 / 0.9) // scale to y range [-0.6, 0.6]
 
-  const isBoss = waveKills > 0 && waveKills % (waveTarget * 2) === 0 && enemies.length === 0
-
   // FIX 4: assign random shape (0, 1, 2) on spawn
   enemies.push({
     x,
     y,
     z: 0.88,
-    hp: isBoss ? d.hp * 4 : d.hp,
+    hp,
+    maxHp: hp,
     boss: isBoss,
     color: isBoss
       ? '#ff4d6d'
       : ['#7bffe5', '#ff6dbe', '#ffd36b', '#8b8bff'][Math.floor(Math.random() * 4)],
     // FIX 3: wider speed variance (0.6 + random * 0.8)
-    speed: d.speed * (0.6 + Math.random() * 0.8),
+    speed: isBoss ? speed : speed * (0.6 + Math.random() * 0.8),
     shape: Math.floor(Math.random() * 3),
     // FIX 4: trail - last 3 positions
     trail: [],
     spawnTime: performance.now(),
   })
+}
+
+function nextWave() {
+  wave++
+  waveKills = 0
+  bossDue = false
+  waveEl.textContent = String(wave)
+  audio.tone(660, 0.2, 'triangle', 0.04)
+}
+
+function callBoss() {
+  bossDue = true
+  spawnTimer = 0
+  waveEl.textContent = `${wave} · Boss`
+  audio.tone(140, 0.4, 'sawtooth', 0.04)
 }
 
 function shoot() {
@@ -277,7 +291,7 @@ function shoot() {
     const s = 1 - e.z
     const ex = CX + e.x * s * 400
     const ey = CY + e.y * s * 300
-    const size = s * 60 + 8
+    const size = shipSize(e)
     const dx = aimX - ex,
       dy = aimY - ey
     if (Math.hypot(dx, dy) < size && e.z < nearestZ) {
@@ -301,12 +315,13 @@ function shoot() {
       waveKills++
       burst(hitX, hitY, nearest.color, 24)
       audio.tone(880, 0.12, 'triangle', 0.03)
-      if (waveKills >= waveTarget) {
-        wave++
-        waveKills = 0
-        waveTarget = Math.min(20, waveTarget + 2)
-        waveEl.textContent = String(wave)
-        audio.tone(660, 0.2, 'triangle', 0.04)
+      if (nearest.boss) {
+        shield = Math.min(SHIELD_MAX, shield + 1)
+        shieldEl.textContent = String(shield)
+        nextWave()
+      } else if (!bossDue && waveKills >= waveTarget(wave)) {
+        if (isBossWave(wave)) callBoss()
+        else nextWave()
       }
     }
   } else {
@@ -314,6 +329,9 @@ function shoot() {
   }
 }
 
+function shipSize(e) {
+  return ((1 - e.z) * 60 + 8) * (e.boss ? 1.6 : 1)
+}
 function sx(e) {
   return CX + e.x * (1 - e.z) * 400
 }
@@ -346,12 +364,11 @@ function update(dt) {
     }
   }
 
-  const d = DIFF[difficultyInput.value] || DIFF.arcade
-  // spawn
+  // spawn : une fois le boss annoncé, il arrive seul, et revient tant qu'il n'est pas abattu
   spawnTimer -= dt
-  if (spawnTimer <= 0 && enemies.length < 12) {
+  if (spawnTimer <= 0 && enemies.length < 12 && !enemies.some((e) => e.boss)) {
     spawnEnemy()
-    spawnTimer = d.spawn * (0.7 + Math.random() * 0.6)
+    spawnTimer = waveSettings(difficultyInput.value, wave).spawn * (0.7 + Math.random() * 0.6)
   }
 
   // move enemies toward camera
@@ -665,10 +682,8 @@ function drawShip(ctx, e, x, y, size, t) {
   }
 
   // hp bar
-  const diff = DIFF[difficultyInput.value] || DIFF.arcade
-  const maxHp = e.boss ? diff.hp * 4 : diff.hp
-  if (maxHp > 1 || e.boss) {
-    const ratio = Math.max(0, Math.min(1, e.hp / maxHp))
+  if (e.maxHp > 1) {
+    const ratio = e.hp / e.maxHp
     const bw = size * 2.1,
       bh = Math.max(3, size * 0.12)
     ctx.fillStyle = 'rgba(0,0,0,0.55)'
@@ -770,7 +785,7 @@ function draw() {
     const s = 1 - e.z
     const x = CX + e.x * s * 400
     const y = CY + e.y * s * 300
-    const size = s * 60 + 8
+    const size = shipSize(e)
 
     // FIX 4: Draw trail / sillage behind enemy
     for (let ti = 0; ti < e.trail.length; ti++) {
