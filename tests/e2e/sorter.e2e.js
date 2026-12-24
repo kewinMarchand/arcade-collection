@@ -10,16 +10,21 @@ const cycle = () => {
 }
 const firstLevel = createLevel(1, cycle())
 
-// Géométrie du canvas (960 × 620), voir shelfLayout() dans apps/sorter/game.js.
-const itemPosition = (column, box) => ({
-  x: ((480 + (column - (firstLevel.shelves.length - 1) / 2) * 105) * box.width) / 960,
-  y: (532 * box.height) / 620,
-})
+// Géométrie du canvas, voir LAYOUT et shelfLayout() dans apps/sorter/game.js.
+const DESKTOP = { width: 960, height: 620, spacing: 105 }
+const MOBILE = { width: 480, height: 330, spacing: 88 }
+const itemPosition = (column, box, scene) => {
+  const offset = (column - (firstLevel.shelves.length - 1) / 2) * scene.spacing
+  return {
+    x: ((scene.width / 2 + offset) * box.width) / scene.width,
+    y: ((scene.height - 108) * box.height) / scene.height,
+  }
+}
 
-async function play(page, moves) {
+async function play(page, moves, scene = DESKTOP) {
   const canvas = page.getByTestId('sorter-canvas')
   const box = await canvas.boundingBox()
-  for (const column of moves) await canvas.click({ position: itemPosition(column, box) })
+  for (const column of moves) await canvas.click({ position: itemPosition(column, box, scene) })
 }
 
 /** Joue mal exprès : remplit la défausse dès que possible. */
@@ -65,4 +70,20 @@ test('un clic en fin de niveau conserve la progression', async ({ page }) => {
 test('la partie est perdue quand la défausse sature', async ({ page }) => {
   await play(page, losingMoves())
   await expect(page.getByTestId('sorter-status')).toHaveText('Bloqué')
+})
+
+test.describe('sur mobile', () => {
+  test.use({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true })
+
+  test('chaque colonne offre une cible d’au moins 44 px', async ({ page }) => {
+    const box = await page.getByTestId('sorter-canvas').boundingBox()
+    const columnsAtMost = 6
+    const spacing = (MOBILE.width - 40) / columnsAtMost
+    expect((spacing * box.width) / MOBILE.width).toBeGreaterThanOrEqual(44)
+  })
+
+  test('un niveau se termine au doigt', async ({ page }) => {
+    await play(page, solve(firstLevel), MOBILE)
+    await expect(page.getByTestId('sorter-status')).toHaveText('Niveau terminé')
+  })
 })

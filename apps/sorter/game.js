@@ -3,6 +3,11 @@ import { canMove, createLevel, findTarget, PALETTE_SIZE, replacePalette } from '
 
 const $ = (s) => document.querySelector(s)
 
+// Sur petit écran, une scène plus petite affiche les mêmes objets en plus grand.
+const LAYOUT = matchMedia('(width <= 720px)').matches
+  ? { width: 480, height: 330, paletteWidth: 145, paletteGap: 12, paletteY: 8, discardY: 90 }
+  : { width: 960, height: 620, paletteWidth: 170, paletteGap: 22, paletteY: 48, discardY: 140 }
+
 const shell = mountGameFrame({
   mount: document.getElementById('shell-mount'),
   config: {
@@ -129,8 +134,8 @@ const shell = mountGameFrame({
         canvas.id = 'game'
         canvas.dataset.testid = 'sorter-canvas'
         canvas.tabIndex = -1
-        canvas.width = 960
-        canvas.height = 620
+        canvas.width = LAYOUT.width
+        canvas.height = LAYOUT.height
         canvas.setAttribute('aria-label', 'Zone de jeu Sorter')
         el.appendChild(canvas)
       },
@@ -263,10 +268,10 @@ function addFloat(x, y, text, color) {
 function shelfLayout() {
   const cols = shelves.length
   if (!cols) return []
-  const baseY = H - 60 // align items/shelves near bottom of the game
+  const baseY = H - 80 // align items/shelves near bottom of the game
   const shelfGapY = 74 // vertical distance between platform rows (depth layers)
   const itemOffsetY = -28 // item sits on platform
-  const margin = 50
+  const margin = 20
   const usable = W - margin * 2
   const spacingX = Math.min(105, usable / Math.max(1, cols))
   const startX = W / 2 - (spacingX * (cols - 1)) / 2
@@ -275,6 +280,7 @@ function shelfLayout() {
     baseY,
     shelfGapY,
     itemOffsetY,
+    spacingX,
     col,
     i,
   }))
@@ -282,12 +288,12 @@ function shelfLayout() {
 
 function paletteSlots() {
   const n = palettes.length
-  const slotW = 170,
+  const slotW = LAYOUT.paletteWidth,
     slotH = 72,
-    gap = 22
+    gap = LAYOUT.paletteGap
   const total = n * slotW + (n - 1) * gap
   const sx = W / 2 - total / 2
-  const y = 48
+  const y = LAYOUT.paletteY
   return Array.from({ length: n }, (_, i) => ({ x: sx + i * (slotW + gap), y, w: slotW, h: slotH }))
 }
 
@@ -298,7 +304,7 @@ function discardSlots() {
     gap = 10
   const total = n * w + (n - 1) * gap
   const sx = W / 2 - total / 2
-  const y = 140
+  const y = LAYOUT.discardY
   return Array.from({ length: n }, (_, i) => ({ x: sx + i * (w + gap), y, w, h }))
 }
 
@@ -307,10 +313,9 @@ function hitShelf(mx, my) {
   for (let li = 0; li < layout.length; li++) {
     const L = layout[li]
     if (!L.col.length) continue
-    // front item is row 0 (selectable)
-    const ix = L.x
-    const iy = L.baseY + L.itemOffsetY
-    if (mx >= ix - 28 && mx <= ix + 28 && my >= iy - 24 && my <= iy + 24) return li
+    // toute la colonne est cliquable, l'objet de devant est pris
+    const top = L.baseY + L.itemOffsetY - 24
+    if (Math.abs(mx - L.x) <= L.spacingX / 2 && my >= top) return li
   }
   return -1
 }
