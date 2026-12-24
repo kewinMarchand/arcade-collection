@@ -17,7 +17,7 @@ const shell = mountGameFrame({
   mount: document.getElementById('shell-mount'),
   config: {
     title: 'Black Holes',
-    subtitle: 'Explore les secteurs, rep�re les trous noirs.',
+    subtitle: 'Explore les secteurs, repère les trous noirs.',
     renderHeader: () => {
       const options = document.createElement('div')
       options.className = 'game-options'
@@ -44,7 +44,7 @@ const shell = mountGameFrame({
       }
       options.append(
         mk(
-          'Difficult�',
+          'Difficulté',
           'difficulty',
           'select',
           '<option value="chill">Chill</option><option value="arcade" selected>Arcade</option><option value="chaos">Chaos</option>',
@@ -82,7 +82,7 @@ const shell = mountGameFrame({
             stat('SECTEURS', 'score', '0'),
             stat('RECORD', 'best', '-'),
             stat('TROUS NOIRS', 'mines-left', '12'),
-            stat('�TAT', 'status', 'Pr�t'),
+            stat('ÉTAT', 'status', 'Prêt'),
           )
           panel.append(title, stats)
           return panel
@@ -116,7 +116,7 @@ const shell = mountGameFrame({
 
           const controlsTitle = document.createElement('h3')
           controlsTitle.className = 'arcade-panel__subtitle'
-          controlsTitle.textContent = 'Contr�les'
+          controlsTitle.textContent = 'Contrôles'
           const controls = document.createElement('div')
           controls.className = 'controls-legend'
           const control = (keys, desc) => {
@@ -143,7 +143,7 @@ const shell = mountGameFrame({
 
           const legendTitle = document.createElement('h3')
           legendTitle.className = 'arcade-panel__subtitle'
-          legendTitle.textContent = 'L�gende des indicateurs'
+          legendTitle.textContent = 'Légende des indicateurs'
           const legend = document.createElement('div')
           legend.className = 'indicator-legend'
           const legendItem = (color, text, isSwatch = true) => {
@@ -158,7 +158,7 @@ const shell = mountGameFrame({
             return item
           }
           legend.append(
-            legendItem('#69ffe1', 'Balise pos�e', false),
+            legendItem('#69ffe1', 'Balise posée', false),
             legendItem('#b58aff', 'Trou noir', false),
           )
           const colorsTitle = document.createElement('p')
@@ -265,7 +265,7 @@ function setup() {
   }))
   $('#score').textContent = '0'
   $('#mines-left').textContent = String(mineCount)
-  $('#status').textContent = 'Pr�t'
+  $('#status').textContent = 'Prêt'
   draw(0)
 }
 
@@ -369,7 +369,7 @@ function reveal(x, y) {
   $('#score').textContent = String(score)
   if (score === N * N - mineCount) {
     state = 'won'
-    $('#status').textContent = 'Secteur s�curis�'
+    $('#status').textContent = 'Secteur sécurisé'
     let timeBest = best
     if (!timeBest || elapsed < timeBest) {
       timeBest = Math.floor(elapsed)
@@ -717,7 +717,7 @@ function draw(t) {
         : state === 'over'
           ? 'TROU NOIR !'
           : state === 'won'
-            ? 'SECTEUR S�CURIS�'
+            ? 'SECTEUR SÉCURISÉ'
             : 'BLACK HOLES'
     const sub =
       state === 'ready'
@@ -811,7 +811,7 @@ function frame(t) {
   const dt = Math.min((t - last) / 1000 || 0, 0.05)
   if (state === 'playing') {
     elapsed += dt
-    $('#status').textContent = 'Scan en cours � ' + Math.floor(elapsed) + 's'
+    $('#status').textContent = 'Scan en cours • ' + Math.floor(elapsed) + 's'
   }
   last = t
   for (const s of stars) {

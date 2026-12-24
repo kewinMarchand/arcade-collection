@@ -13,7 +13,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
         const options = document.createElement('div')
         options.className = 'game-options'
         options.setAttribute('aria-label', 'Options de jeu')
-        options.innerHTML = '<span class="option">FPS n�on � mini-carte � extraction</span>'
+        options.innerHTML = '<span class="option">FPS néon · mini-carte · extraction</span>'
         return options
       },
       panels: [
@@ -30,7 +30,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
             const p = document.createElement('p')
             p.className = 'arcade-panel__text'
             p.textContent =
-              '�liminez tous les drones aliens pour activer la porte de sortie, puis rejoignez-la pour extraire du secteur.'
+              'Éliminez tous les drones aliens pour activer la porte de sortie, puis rejoignez-la pour extraire du secteur.'
             const stats = document.createElement('div')
             stats.className = 'panel-stats'
             const mk = (label, id, value) => {
@@ -45,7 +45,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
               return w
             }
             stats.append(
-              mk('SANT�', 'health', '100'),
+              mk('SANTÉ', 'health', '100'),
               mk('MUNITIONS', 'ammo', '24'),
               mk('CIBLES', 'targets', '0'),
             )
@@ -66,12 +66,12 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
             const ul = document.createElement('ul')
             ul.className = 'arcade-panel__list'
             for (const t of [
-              'Clic / Entr�e : capturer la souris et jouer',
-              'ZQSD ou WASD / Fl�ches : se d�placer',
+              'Clic / Entrée : capturer la souris et jouer',
+              'ZQSD ou WASD / Flèches : se déplacer',
               'Souris : viser',
               'Clic gauche : tirer (orbes de slime collantes)',
               'R : recharger',
-              '�chap : lib�rer la souris (pause)',
+              'Échap : libérer la souris (pause)',
             ]) {
               const li = document.createElement('li')
               li.className = 'arcade-panel__text'
@@ -91,7 +91,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
             <div id="hud">
               <div id="hud-top">
                 <div class="hud-box">
-                  <span class="hud-label">Sant�</span>
+                  <span class="hud-label">Santé</span>
                   <span class="hud-value" id="hud-health">100</span>
                   <div id="health-bar-wrap"><div id="health-bar"></div></div>
                 </div>
@@ -105,18 +105,18 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
               <div id="damage-flash"></div>
               <div id="hud-bottom">
                 <div class="hud-box" id="ammo">Munitions <span id="hud-ammo">24</span> / <span id="hud-reserve">72</span></div>
-                <div class="hud-box" id="objective">Objectif : �liminez tous les aliens pour activer la sortie.</div>
+                <div class="hud-box" id="objective">Objectif : éliminez tous les aliens pour activer la sortie.</div>
               </div>
             </div>
             <div id="overlay">
               <div class="card">
                 <h2><em>Arcade</em> Breach</h2>
-                <p>FPS n�on : �liminez les vaisseaux aliens, puis rejoignez la porte d'extraction pour terminer le niveau.</p>
+                <p>FPS néon : éliminez les vaisseaux aliens, puis rejoignez la porte d'extraction pour terminer le niveau.</p>
                 <div class="keys">
-                  <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / fl�ches � d�placement</div>
-                  <div><kbd>Souris</kbd> � viser</div>
-                  <div><kbd>Clic</kbd> � tirer (slime collant)</div>
-                  <div><kbd>R</kbd> � recharger � <kbd>�chap</kbd> � pause</div>
+                  <div><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> / flèches — déplacement</div>
+                  <div><kbd>Souris</kbd> — viser</div>
+                  <div><kbd>Clic</kbd> — tirer (slime collant)</div>
+                  <div><kbd>R</kbd> — recharger · <kbd>Échap</kbd> — pause</div>
                 </div>
                 <button id="start-btn" type="button">Entrer dans le secteur</button>
                 <div id="message"></div>
@@ -129,7 +129,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
         const wrap = document.createElement('div')
         wrap.className = 'game-footer'
         wrap.innerHTML =
-          '<span class="arcade-panel__text">Mini-carte : ? vous � rouge aliens � or munitions � vert sortie active.</span>'
+          '<span class="arcade-panel__text">Mini-carte : ▲ vous · rouge aliens · or munitions · vert sortie active.</span>'
         return wrap
       },
     },
@@ -829,8 +829,8 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     if (objectiveEl && !state.reloading && !state.won && !state.over) {
       objectiveEl.textContent =
         left > 0
-          ? `Objectif : �liminez ${left} alien${left > 1 ? 's' : ''} pour activer la sortie.`
-          : 'Sortie activ�e : rejoignez la porte verte (bas-droite sur la carte) pour extraire.'
+          ? `Objectif : éliminez ${left} alien${left > 1 ? 's' : ''} pour activer la sortie.`
+          : 'Sortie activée : rejoignez la porte verte (bas-droite sur la carte) pour extraire.'
     }
   }
 
@@ -941,7 +941,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
         setOverlay(
           true,
           '<em>Pause</em>',
-          'La souris a �t� lib�r�e. Cliquez pour reprendre.',
+          'La souris a été libérée. Cliquez pour reprendre.',
           'Reprendre',
         )
     }
@@ -973,8 +973,8 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     if (state.reloading || state.ammo >= 24 || state.reserve <= 0) return
     state.reloading = true
     state.reloadT = 1.1
-    msgEl.textContent = 'Rechargement�'
-    if (objectiveEl) objectiveEl.textContent = 'Rechargement�'
+    msgEl.textContent = 'Rechargement…'
+    if (objectiveEl) objectiveEl.textContent = 'Rechargement…'
   }
 
   function stickSlime(pos, normal, scale = 1) {
@@ -1196,10 +1196,10 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     document.exitPointerLock?.()
     setOverlay(
       true,
-      '<em>Extraction r�ussie</em>',
-      "Vous avez rejoint la porte d'extraction. Niveau termin�.",
+      '<em>Extraction réussie</em>',
+      "Vous avez rejoint la porte d'extraction. Niveau terminé.",
       'Rejouer',
-      `Sant� restante : ${Math.max(0, Math.round(state.health))}`,
+      `Santé restante : ${Math.max(0, Math.round(state.health))}`,
     )
   }
   function lose() {
@@ -1208,9 +1208,9 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     document.exitPointerLock?.()
     setOverlay(
       true,
-      'Mission <em>�chou�e</em>',
-      'Vous avez �t� neutralis� par les drones du secteur.',
-      'R�essayer',
+      'Mission <em>échouée</em>',
+      'Vous avez été neutralisé par les drones du secteur.',
+      'Réessayer',
       `Aliens restants : ${enemies.filter((e) => e.alive).length}`,
     )
   }

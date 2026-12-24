@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { extname, join } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
@@ -45,5 +45,16 @@ test('les dossiers apps/* contiennent un index.html', () => {
       existsSync(join(appsDir, entry.name, 'index.html')),
       `apps/${entry.name}/index.html manquant`,
     )
+  }
+})
+
+test('les sources des jeux sont en UTF-8, sans caractère perdu', () => {
+  const textFiles = new Set(['.js', '.css', '.html', '.svg', '.md', '.json'])
+  for (const dir of ['apps', 'packages']) {
+    for (const file of readdirSync(join(ROOT, dir), { recursive: true })) {
+      if (!textFiles.has(extname(file))) continue
+      const content = readFileSync(join(ROOT, dir, file), 'utf8')
+      assert.ok(!content.includes('\uFFFD'), `${dir}/${file} contient un caractère illisible`)
+    }
   }
 })
