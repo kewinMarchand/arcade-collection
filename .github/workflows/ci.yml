@@ -5,20 +5,43 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  qa:
+  lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Basic checks
-        run: |
-          node --version
-          for f in apps/*/game.js; do echo "checking $f"; node --check "$f"; done
-          test -f index.html
-          test -f site/index.html
-          test -f apps/breach/index.html
-          echo "CI checks passed"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn lint:html
+        if: ${{ !cancelled() }}
+      - run: yarn lint:css
+        if: ${{ !cancelled() }}
+      - run: yarn lint:js
+        if: ${{ !cancelled() }}
+      - run: yarn format:check
+        if: ${{ !cancelled() }}
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn test:unit
+      - run: yarn playwright install --with-deps chromium
+      - run: yarn test:e2e
+      - run: yarn test:a11y
+        if: ${{ !cancelled() }}
