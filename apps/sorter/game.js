@@ -15,6 +15,7 @@ const shell = mountGameFrame({
       sound.className = 'option'
       const soundInput = document.createElement('input')
       soundInput.id = 'sound'
+      soundInput.dataset.testid = 'sorter-sound'
       soundInput.className = 'toggle'
       soundInput.type = 'checkbox'
       sound.append(' Sons ', soundInput)
@@ -41,6 +42,7 @@ const shell = mountGameFrame({
             s.textContent = label
             const v = document.createElement('strong')
             v.id = id
+            v.dataset.testid = `sorter-${id}`
             v.textContent = value
             w.append(s, v)
             return w
@@ -70,6 +72,7 @@ const shell = mountGameFrame({
           const b = (id, text, cls) => {
             const btn = document.createElement('button')
             btn.id = id
+            btn.dataset.testid = `sorter-${id}`
             btn.type = 'button'
             btn.textContent = text
             if (cls) btn.className = cls
@@ -123,6 +126,8 @@ const shell = mountGameFrame({
       mount: (el) => {
         const canvas = document.createElement('canvas')
         canvas.id = 'game'
+        canvas.dataset.testid = 'sorter-canvas'
+        canvas.tabIndex = -1
         canvas.width = 960
         canvas.height = 620
         canvas.setAttribute('aria-label', 'Zone de jeu Sorter')
@@ -487,7 +492,8 @@ function checkEndConditions() {
 }
 
 canvas.addEventListener('click', (e) => {
-  if (state === 'over' || state === 'win') {
+  if (state === 'win') return
+  if (state === 'over') {
     resetGame(true)
     return
   }
@@ -497,7 +503,7 @@ canvas.addEventListener('click', (e) => {
     if (st) st.textContent = 'En jeu'
   }
   if (state === 'paused') return
-  if (anims.length) return // avoid input during flight for clarity
+  while (anims.length) onItemArrived(anims.shift())
   const r = canvas.getBoundingClientRect()
   const mx = ((e.clientX - r.left) * W) / r.width
   const my = ((e.clientY - r.top) * H) / r.height
@@ -505,7 +511,12 @@ canvas.addEventListener('click', (e) => {
   if (si !== -1) tryPickup(si)
 })
 
+document.querySelector('.game-options').addEventListener('change', (e) => {
+  // Réglage à la souris : les touches reviennent au jeu. Au clavier, le focus reste sur l'option.
+  if (!e.target.matches(':focus-visible')) canvas.focus({ preventScroll: true })
+})
 window.addEventListener('keydown', (e) => {
+  if (e.target.matches('select, input, button')) return
   const k = e.key.toLowerCase()
   if (k === 'p') {
     if (state === 'playing') {
@@ -520,8 +531,14 @@ window.addEventListener('keydown', (e) => {
     }
   }
   if (k === 'r') resetGame(true)
-  if ((k === ' ' || k === 'enter') && (state === 'ready' || state === 'over' || state === 'win'))
-    resetGame(true)
+  if (k === ' ') e.preventDefault()
+  if ((k === ' ' || k === 'enter') && !e.repeat) {
+    if (state === 'ready') {
+      state = 'playing'
+      const st = $('#status')
+      if (st) st.textContent = 'En jeu'
+    } else if (state === 'over') resetGame(true)
+  }
 })
 $('#pause').onclick = () => {
   if (state === 'playing') {
@@ -533,15 +550,19 @@ $('#pause').onclick = () => {
     const st = $('#status')
     if (st) st.textContent = 'En jeu'
     last = performance.now()
-  } else if (state === 'ready' || state === 'over' || state === 'win') {
+  } else if (state === 'ready' || state === 'over') {
     resetGame(true)
     state = 'playing'
     const st = $('#status')
     if (st) st.textContent = 'En jeu'
   }
 }
-$('#restart').onclick = () => resetGame(true)
-$('#new-game').onclick = () => resetGame(true)
+const newGame = () => {
+  resetGame(true)
+  canvas.focus({ preventScroll: true })
+}
+$('#restart').onclick = newGame
+$('#new-game').onclick = newGame
 
 function drawBackground(t) {
   const g = ctx.createLinearGradient(0, 0, 0, H)
