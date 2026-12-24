@@ -119,7 +119,7 @@ import { minimapAngle } from './game-logic.js'
                   <div><kbd>Clic</kbd> — tirer (slime collant)</div>
                   <div><kbd>R</kbd> — recharger · <kbd>Échap</kbd> — pause</div>
                 </div>
-                <button id="start-btn" type="button">Entrer dans le secteur</button>
+                <button id="start-btn" type="button" data-testid="breach-start">Entrer dans le secteur</button>
                 <div id="message"></div>
               </div>
             </div>`
@@ -911,8 +911,18 @@ import { minimapAngle } from './game-logic.js'
   }
   resetGame()
 
+  // Sans souris (téléphone, tablette), impossible de viser : on l'annonce au lieu de proposer de jouer.
+  const hasMouse = matchMedia('(any-pointer: fine)').matches
+  if (!hasMouse) {
+    const notice = overlay.querySelector('p')
+    notice.dataset.testid = 'breach-no-mouse'
+    notice.textContent = 'Ce jeu se joue avec un clavier et une souris.'
+    overlay.querySelector('.keys').remove()
+    startBtn.remove()
+  }
+
   function tryLock() {
-    if (!state.over && !state.won) renderer.domElement.requestPointerLock?.()
+    if (hasMouse && !state.over && !state.won) renderer.domElement.requestPointerLock?.()
   }
   startBtn.addEventListener('click', (e) => {
     e.stopPropagation()
