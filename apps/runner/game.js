@@ -1,6 +1,6 @@
 import { createAudio } from '../../packages/shared/src/audio.js'
 import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
-import { obstacleHits } from './game-logic.js'
+import { isJumpKey, obstacleHits, totalScore } from './game-logic.js'
 
 const shell = mountGameFrame({
   mount: document.getElementById('shell-mount'),
@@ -18,12 +18,14 @@ const shell = mountGameFrame({
           wrap.append(`${label} `)
           const sel = document.createElement('select')
           sel.id = id
+          sel.dataset.testid = `runner-${id}`
           sel.setAttribute('aria-label', label)
           sel.innerHTML = inner
           wrap.appendChild(sel)
         } else {
           const input = document.createElement('input')
           input.id = id
+          input.dataset.testid = `runner-${id}`
           input.className = 'toggle'
           input.type = 'checkbox'
           if (id === 'bonus') input.checked = true
@@ -63,6 +65,7 @@ const shell = mountGameFrame({
             small.textContent = label
             const strong = document.createElement('strong')
             strong.id = id
+            strong.dataset.testid = `runner-${id}`
             strong.textContent = value
             wrap.append(small, strong)
             return wrap
@@ -91,6 +94,7 @@ const shell = mountGameFrame({
           const b = (id, text, cls) => {
             const btn = document.createElement('button')
             btn.id = id
+            btn.dataset.testid = `runner-${id}`
             btn.type = 'button'
             btn.textContent = text
             if (cls) btn.className = cls
@@ -113,6 +117,8 @@ const shell = mountGameFrame({
       mount: (el) => {
         const canvas = document.createElement('canvas')
         canvas.id = 'game'
+        canvas.dataset.testid = 'runner-canvas'
+        canvas.tabIndex = -1
         canvas.width = 800
         canvas.height = 520
         canvas.setAttribute('aria-label', 'Parcours Runner')
@@ -146,6 +152,7 @@ let player = { y: ground - 48, vy: 0, slide: 0, angle: 0, squash: 1, jumps: 0, a
 let obstacles = []
 let orbs = []
 let score = 0
+let orbPoints = 0
 let best = Number(localStorage.getItem('prismRunnerBest')) || 0
 let last = 0
 let elapsed = 0
@@ -168,6 +175,7 @@ function start() {
   obstacles = []
   orbs = []
   score = 0
+  orbPoints = 0
   elapsed = 0
   spawn = d.spawn * 0.7
   orbSpawn = 1.8
@@ -178,6 +186,7 @@ function start() {
   pulses = []
   level = 1
   statusEl.textContent = 'En course'
+  canvas.focus({ preventScroll: true })
   audio.tone(520, 0.08, 'triangle', 0.03)
 }
 
@@ -189,6 +198,7 @@ function pause() {
     state = 'playing'
     last = performance.now()
     statusEl.textContent = 'En course'
+    canvas.focus({ preventScroll: true })
   } else start()
 }
 
@@ -265,8 +275,8 @@ function update(dt) {
   const d = DIFF[difficultyInput.value] || DIFF.arcade
   const sp = speedNow()
   elapsed += dt
-  score = Math.floor(elapsed * 10)
-  const newLevel = Math.floor(score / 500) + 1
+  score = totalScore(elapsed, orbPoints)
+  const newLevel = Math.floor(totalScore(elapsed) / 500) + 1
   if (newLevel > level) {
     level = newLevel
     shake = Math.max(shake, 0.7)
@@ -373,7 +383,7 @@ function update(dt) {
       dy = box.y + box.h / 2 - o.y
     if (Math.hypot(dx, dy) < o.r + 22) {
       orbs.splice(i, 1)
-      score += 40
+      orbPoints += 40
       player.squash = 1.1
       burst(o.x, o.y, '#ffd36b', 14, 1)
       ring(o.x, o.y, '#ffd36b', 10, 0.35)
@@ -918,15 +928,20 @@ function frame(t) {
   requestAnimationFrame(frame)
 }
 
+document.querySelector('.game-options').addEventListener('change', (e) => {
+  // Réglage à la souris : les touches reviennent au jeu. Au clavier, le focus reste sur l'option.
+  if (!e.target.matches(':focus-visible')) canvas.focus({ preventScroll: true })
+})
 window.addEventListener('keydown', (e) => {
+  if (e.target.matches('select, input, button')) return
   const k = e.key.toLowerCase()
   if ([' ', 'arrowup', 'arrowdown'].includes(k)) e.preventDefault()
-  if (k === ' ' || k === 'arrowup' || k === 'w') jump()
+  if (isJumpKey(e)) jump()
   if (k === 'arrowdown' || k === 's') {
     player.slide = 0.5
     crouchHeld = true
   }
-  if (k === 'p') pause()
+  if (k === 'p' && !e.repeat) pause()
 })
 
 window.addEventListener('keyup', (e) => {
