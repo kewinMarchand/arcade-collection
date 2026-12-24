@@ -16,6 +16,7 @@ Jeu de course arcade : sautez et glissez pour éviter les obstacles et tenir la 
 - **Recommencer** : relancer la course
 - **Nouvelle partie** : recommencer depuis le début
 - **Clic ou toucher l'arène** : sauter, ou relancer après une défaite
+- **Glisser le doigt vers le bas** : passer sous un obstacle (maintenez pour rester baissé)
 
 Le meilleur score est conservé dans le navigateur.
 

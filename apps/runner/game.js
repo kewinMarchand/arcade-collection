@@ -107,7 +107,8 @@ const shell = mountGameFrame({
           )
           const help = document.createElement('p')
           help.className = 'help'
-          help.textContent = 'Espace / ↑ : sauter • ↓ : glisser • P : pause'
+          help.textContent =
+            'Espace / ↑ : sauter • ↓ : glisser • P : pause • Tactile : toucher pour sauter, glisser vers le bas pour passer dessous'
           panel.append(title, actions, help)
           return panel
         },
@@ -951,7 +952,44 @@ window.addEventListener('keyup', (e) => {
 window.addEventListener('blur', () => {
   crouchHeld = false
 })
-canvas.addEventListener('pointerdown', jump)
+
+// Tactile : un appui bref saute, un glissement vers le bas passe sous l'obstacle tant que le doigt reste posé.
+const SWIPE_DISTANCE = 20
+const TAP_DELAY = 90
+let touchY = null
+let tapTimer = 0
+
+function resolveTap() {
+  clearTimeout(tapTimer)
+  tapTimer = 0
+  jump()
+}
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'touch' || state !== 'playing') {
+    jump()
+    return
+  }
+  touchY = e.clientY
+  tapTimer = setTimeout(resolveTap, TAP_DELAY)
+})
+canvas.addEventListener('pointermove', (e) => {
+  if (touchY === null || e.clientY - touchY < SWIPE_DISTANCE) return
+  clearTimeout(tapTimer)
+  tapTimer = 0
+  player.slide = 0.5
+  crouchHeld = true
+})
+canvas.addEventListener('pointerup', () => {
+  if (tapTimer) resolveTap()
+  touchY = null
+  crouchHeld = false
+})
+canvas.addEventListener('pointercancel', () => {
+  clearTimeout(tapTimer)
+  tapTimer = 0
+  touchY = null
+  crouchHeld = false
+})
 document.querySelector('#pause').onclick = pause
 document.querySelector('#restart').onclick = start
 document.querySelector('#new-game').onclick = start
