@@ -8,3 +8,4 @@ blob-report/
 *.log
 .cache/
 .api/
+vendor/boilerplates-ui/
