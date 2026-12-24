@@ -1,7 +1,7 @@
+import './menus.js'
+
 import { isEnhanced } from './a11yMode.js'
 import { applyColorScheme, colorSchemeLabel, currentColorScheme } from './colorScheme.js'
-
-import './menus.js'
 
 const ICONS = { auto: 'monitor', light: 'sun', dark: 'moon' }
 

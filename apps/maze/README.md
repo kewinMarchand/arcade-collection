@@ -2,7 +2,6 @@
 
 Labyrinthe néon : mangez les pastilles, échappez aux fantômes, passez au niveau suivant.
 
-
 ## Ouvrir Maze
 
 [Ouvrir Maze](https://kewinmarchand.github.io/arcade-collection/apps/maze/)

@@ -1,6 +1,5 @@
-import EmblaCarousel from '/vendor/embla-carousel.esm.js'
-
 import { formatLabel } from '/js/shared/labels.js'
+import EmblaCarousel from '/vendor/embla-carousel.esm.js'
 
 const WHEEL_THRESHOLD = 30
 const root = document.documentElement

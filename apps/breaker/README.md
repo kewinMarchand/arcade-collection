@@ -1,6 +1,5 @@
 # Breaker
 
-
 ![Aperçu de Breaker : balle lumineuse et briques néon](preview.svg)
 
 Jeu d'arcade de casse-briques : détruisez les briques et gardez la balle en jeu.

@@ -1,6 +1,5 @@
 # Invaders
 
-
 ![Aperçu de Invaders : un vaisseau défend la Terre contre une flotte d'aliens néon](preview.svg)
 
 Jeu d'arcade spatial : défendez votre base contre des vagues d'envahisseurs.

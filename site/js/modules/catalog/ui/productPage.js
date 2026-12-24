@@ -2,10 +2,9 @@ import { formatLabel } from '/js/shared/labels.js'
 import { localizePath, pageLocale } from '/js/shared/locale.js'
 import { fillPicture } from '/js/shared/picture.js'
 
+import { loadProduct } from '../application/products.js'
 import { formatPrice } from '../domain/price.js'
 import { productHref, productSlugFromPath } from '../domain/product.js'
-import { loadProduct } from '../application/products.js'
-
 import { exposureLabel } from './labels.js'
 import { renderProductGallery } from './productGallery.js'
 import { showSimilarProducts } from './similarProducts.js'

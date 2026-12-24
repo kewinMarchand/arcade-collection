@@ -7,7 +7,7 @@
 @layer components {
   .bui-button {
     border-radius: var(--bui-radius-md, 10px);
-    box-shadow: var(--bui-shadow-sm, 0 8px 30px rgba(0, 0, 0, 0.45));
+    box-shadow: var(--bui-shadow-sm, 0 8px 30px rgb(0 0 0 / 45%));
   }
 
   .bui-button--outline,
@@ -78,7 +78,10 @@
     border: 1px solid #65d8bd44;
     border-radius: 9px;
     background: #0a211dba;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
   }
 
   .panel-stat:hover {
@@ -120,7 +123,12 @@
     color: #edfffa;
     font: 700 0.9rem inherit;
     cursor: pointer;
-    transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, filter 0.18s ease, background 0.18s ease;
+    transition:
+      transform 0.14s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease,
+      filter 0.18s ease,
+      background 0.18s ease;
   }
 
   .panel-actions button.primary,
@@ -136,7 +144,9 @@
   .actions button:focus-visible,
   .game-footer button:focus-visible {
     border-color: var(--bui-color-primary, #69ffe1);
-    box-shadow: 0 0 18px #22ffc055, inset 0 0 12px #69ffe122;
+    box-shadow:
+      0 0 18px #22ffc055,
+      inset 0 0 12px #69ffe122;
     transform: translateY(-1px);
     filter: brightness(1.06);
   }
@@ -175,7 +185,10 @@
     background: #0a211dba;
     color: var(--bui-color-text-muted, #a9bab8);
     font-size: 0.82rem;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease,
+      background 0.18s ease;
   }
 
   .game-options .option:hover {
@@ -286,7 +299,11 @@
     letter-spacing: 0.04em;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease,
+      color 0.18s ease,
+      transform 0.14s ease;
   }
 
   .arcade-frame__action:hover,

@@ -1,7 +1,6 @@
 import { initCarousel } from '/js/shared/carousel/carousel.js'
 
 import { loadFeaturedProducts } from '../application/products.js'
-
 import { renderProductSlide } from './productSlide.js'
 
 const carousel = document.querySelector('[data-carousel]')

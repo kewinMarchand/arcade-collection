@@ -1,6 +1,5 @@
 # Defender
 
-
 ![Aperçu de Defender : bouclier orbital et photons autour du noyau](preview.svg)
 
 Jeu d'arcade de défense : orientez le bouclier pour intercepter les photons et protéger le noyau.

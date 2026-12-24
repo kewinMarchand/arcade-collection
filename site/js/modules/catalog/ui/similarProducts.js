@@ -1,7 +1,6 @@
 import { initCarousel } from '/js/shared/carousel/carousel.js'
 
 import { loadSimilarProducts } from '../application/products.js'
-
 import { renderProductSlide } from './productSlide.js'
 
 /** Carrousel des autres produits de la catégorie ; retiré s'il n'y en a pas ou si l'API échoue. */

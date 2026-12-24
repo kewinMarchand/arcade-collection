@@ -5,7 +5,6 @@ import {
   findArticleSections,
   findLatestArticles,
 } from '../infrastructure/http/articleRepository.js'
-
 import { renderArticleCard } from './articleCard.js'
 
 const state = document.querySelector('[data-blog-state]')

@@ -2,7 +2,6 @@
 
 FPS néon : abattez les vaisseaux qui convergent vers vous.
 
-
 ## Ouvrir Strike
 
 [Ouvrir Strike](https://kewinmarchand.github.io/arcade-collection/apps/strike/)

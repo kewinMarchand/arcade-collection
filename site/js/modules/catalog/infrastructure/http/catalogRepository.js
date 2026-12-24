@@ -1,7 +1,6 @@
 import { ApiError, apiGet } from '/js/shared/api.js'
 
 import { SIMILAR_PRODUCTS_LIMIT } from '../../domain/product.js'
-
 import {
   toFacetsQuery,
   toProductDetail,

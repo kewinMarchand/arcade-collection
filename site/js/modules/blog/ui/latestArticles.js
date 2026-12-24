@@ -1,5 +1,4 @@
 import { findLatestArticles } from '../infrastructure/http/articleRepository.js'
-
 import { renderArticleCard } from './articleCard.js'
 
 const LATEST = 3

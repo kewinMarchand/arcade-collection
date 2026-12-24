@@ -6,6 +6,7 @@
 
 :root {
   color-scheme: dark;
+
   --teal: #69ffe1;
   --mint: #a0ffcf;
   --ink: #061412;
@@ -123,7 +124,9 @@ kbd {
   border-radius: 6px;
   background: linear-gradient(#1b3932, #102720);
   color: #f3fffb;
-  font: 700 0.76rem ui-sans-serif, system-ui;
+  font:
+    700 0.76rem ui-sans-serif,
+    system-ui;
   box-shadow: 0 3px 8px #0004;
 }
 
@@ -134,12 +137,19 @@ button {
   border-radius: 8px;
   background: linear-gradient(135deg, #147665, #0d5148);
   color: white;
-  font: 800 0.78rem ui-sans-serif, system-ui;
+  font:
+    800 0.78rem ui-sans-serif,
+    system-ui;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 0 18px #3adfbf3d, inset 0 1px #ffffff42;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+  box-shadow:
+    0 0 18px #3adfbf3d,
+    inset 0 1px #ffffff42;
+  transition:
+    transform 0.16s ease,
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
 }
 
 button:hover {
@@ -186,7 +196,7 @@ input:focus-visible {
   }
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .below {
     flex-direction: column;
   }

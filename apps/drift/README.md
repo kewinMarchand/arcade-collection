@@ -1,6 +1,5 @@
 # Drift
 
-
 ![Aperçu de Drift : une voiture de course dérive sur une piste sous des portails néon](preview.svg)
 
 Jeu d'arcade de pilotage : dirigez votre voiture sur la piste, évitez les obstacles et récoltez les orbes.

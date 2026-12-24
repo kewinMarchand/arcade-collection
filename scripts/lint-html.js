@@ -4,7 +4,15 @@ import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
-const IGNORE = new Set(['node_modules', '.git', '.cache', '.api', 'vendor', 'test-results', 'playwright-report'])
+const IGNORE = new Set([
+  'node_modules',
+  '.git',
+  '.cache',
+  '.api',
+  'vendor',
+  'test-results',
+  'playwright-report',
+])
 
 /** @param {string} dir @returns {string[]} */
 function walk(dir) {
@@ -30,8 +38,7 @@ if (files.length === 0) {
   process.exit(0)
 }
 
-execFileSync(
-  process.platform === 'win32' ? 'npx.cmd' : 'npx',
-  ['html-validate', ...files],
-  { cwd: ROOT, stdio: 'inherit' },
-)
+execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['html-validate', ...files], {
+  cwd: ROOT,
+  stdio: 'inherit',
+})

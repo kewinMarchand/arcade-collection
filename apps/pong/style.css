@@ -1,5 +1,9 @@
 /*
  * Pong — styles du jeu.
  */
-:root { color-scheme: dark; }
-body.game { }
+:root {
+  color-scheme: dark;
+}
+
+body.game {
+}

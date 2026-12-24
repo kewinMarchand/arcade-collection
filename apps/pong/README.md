@@ -2,7 +2,6 @@
 
 Pong néon : renvoyez la balle, marquez des points.
 
-
 ## Ouvrir Pong
 
 [Ouvrir Pong](https://kewinmarchand.github.io/arcade-collection/apps/pong/)

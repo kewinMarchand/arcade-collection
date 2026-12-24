@@ -9,13 +9,13 @@
       on les mappe sur les tokens bui-* existants.
    ---------------------------------------------------------- */
 :root {
-  --lime:  #bada55;   /* alias de --bui-color-primary  */
-  --text:  #f2f7f5;   /* alias de --bui-color-text     */
-  --muted: #a9bab8;   /* alias de --bui-color-text-muted */
+  --lime: #bada55; /* alias de --bui-color-primary  */
+  --text: #f2f7f5; /* alias de --bui-color-text     */
+  --muted: #a9bab8; /* alias de --bui-color-text-muted */
 
   /* Palette complémentaire landing */
-  --rose:   #ff6dbe;
-  --gold:   #ffd36b;
+  --rose: #ff6dbe;
+  --gold: #ffd36b;
   --surface: #071018;
   --surface-2: #0c1a22;
   --border: #1e3240;
@@ -24,7 +24,11 @@
 /* ----------------------------------------------------------
    2. Reset / Base
    ---------------------------------------------------------- */
-*, *::before, *::after { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
@@ -32,7 +36,11 @@ html {
 
 body {
   margin: 0;
-  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  font-family:
+    'Space Grotesk',
+    system-ui,
+    -apple-system,
+    sans-serif;
   font-size: 16px;
   line-height: 1.55;
   background: var(--surface);
@@ -54,9 +62,9 @@ body {
   width: 100%;
   padding: 0 max(24px, calc(50% - 580px));
   height: 60px;
-  background: rgb(7 16 24 / 0.88);
+  background: rgb(7 16 24 / 88%);
   backdrop-filter: blur(14px) saturate(1.4);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid #ffffff0d;
 }
 
@@ -87,10 +95,11 @@ body {
   justify-content: center;
   line-height: 1;
 }
+
 .topbar .repo-link:hover,
 .topbar .repo-link:focus-visible {
   color: var(--bui-color-primary, #69ffe1);
-  filter: drop-shadow(0 0 8px rgba(105, 255, 225, 0.45));
+  filter: drop-shadow(0 0 8px rgb(105 255 225 / 45%));
 }
 
 /* ----------------------------------------------------------
@@ -109,7 +118,9 @@ body {
   transition: opacity 0.18s ease;
 }
 
-.brand:hover { opacity: 0.85; }
+.brand:hover {
+  opacity: 0.85;
+}
 
 .brand-icon {
   display: grid;
@@ -144,7 +155,7 @@ body {
 
 /* Ambient background glow */
 .hero::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background:
@@ -156,7 +167,7 @@ body {
 
 /* Scan-line texture */
 .hero::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
@@ -214,7 +225,7 @@ body {
   align-items: center;
   gap: 8px;
   margin: 0;
-  font-family: "DM Mono", ui-monospace, monospace;
+  font-family: 'DM Mono', ui-monospace, monospace;
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -235,13 +246,23 @@ body {
   height: 7px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 8px var(--lime), 0 0 20px #bada5588;
+  box-shadow:
+    0 0 8px var(--lime),
+    0 0 20px #bada5588;
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50%       { opacity: 0.5; transform: scale(0.75); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(0.75);
+  }
 }
 
 /* ----------------------------------------------------------
@@ -255,7 +276,7 @@ body {
   border-radius: 10px;
   background: var(--lime);
   color: #061412;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -264,18 +285,20 @@ body {
     transform 0.16s ease,
     box-shadow 0.2s ease,
     filter 0.18s ease;
-  box-shadow: 0 0 24px #bada5555, 0 4px 16px #00000055;
+  box-shadow:
+    0 0 24px #bada5555,
+    0 4px 16px #0005;
   position: relative;
   overflow: visible;
   isolation: isolate;
 }
 
 .button::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(135deg, #ffffff22 0%, transparent 60%);
+  background: linear-gradient(135deg, #fff2 0%, transparent 60%);
   pointer-events: none;
   z-index: 0;
 }
@@ -283,7 +306,9 @@ body {
 .button:hover,
 .button:focus-visible {
   transform: translateY(-2px);
-  box-shadow: 0 0 40px #bada5577, 0 8px 24px #00000066;
+  box-shadow:
+    0 0 40px #bada5577,
+    0 8px 24px #0006;
   filter: brightness(1.08);
   outline: none;
 }
@@ -333,14 +358,19 @@ body {
 }
 
 @keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Add a tick mark on each ring for a "satellite" feel */
 .orbit-one::before,
 .orbit-two::before {
-  content: "";
+  content: '';
   position: absolute;
   top: 50%;
   left: -1px;
@@ -349,12 +379,16 @@ body {
   border-radius: 50%;
   background: var(--lime);
   transform: translateY(-50%);
-  box-shadow: 0 0 10px var(--lime), 0 0 24px #bada5588;
+  box-shadow:
+    0 0 10px var(--lime),
+    0 0 24px #bada5588;
 }
 
 .orbit-two::before {
   background: var(--rose);
-  box-shadow: 0 0 10px var(--rose), 0 0 24px #ff6dbe88;
+  box-shadow:
+    0 0 10px var(--rose),
+    0 0 24px #ff6dbe88;
 }
 
 /* Core glow */
@@ -372,8 +406,16 @@ body {
 }
 
 @keyframes core-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50%       { transform: scale(1.12); opacity: 0.75; }
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 0.75;
+  }
 }
 
 /* Stars */
@@ -402,8 +444,16 @@ body {
 }
 
 @keyframes star-twinkle {
-  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
-  50%       { opacity: 0.4; transform: scale(0.8) rotate(15deg); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(15deg);
+  }
 }
 
 /* ----------------------------------------------------------
@@ -447,7 +497,7 @@ body {
 .collection-count {
   flex-shrink: 0;
   margin: 0;
-  font-family: "DM Mono", monospace;
+  font-family: 'DM Mono', monospace;
   font-size: 0.7rem;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -458,7 +508,7 @@ body {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--lime);
-  font-family: "Space Grotesk", sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   letter-spacing: -0.02em;
   vertical-align: middle;
   display: inline-block;
@@ -490,7 +540,7 @@ body {
 }
 
 .game-card::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -503,7 +553,9 @@ body {
 
 .game-card:hover {
   border-color: #bada5555;
-  box-shadow: 0 0 32px #bada5515, 0 8px 30px #00000055;
+  box-shadow:
+    0 0 32px #bada5515,
+    0 8px 30px #0005;
   transform: translateY(-3px);
 }
 
@@ -515,21 +567,31 @@ body {
 .game-card-link .art {
   position: relative;
 }
+
 .game-card-link .art::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(255,255,255,0.95) 0 1.2px, transparent 1.6px),
-    radial-gradient(circle, rgba(255,255,255,0.8) 0 1px, transparent 1.4px),
-    radial-gradient(circle, rgba(186,218,85,0.9) 0 1.3px, transparent 1.8px),
-    radial-gradient(circle, rgba(255,255,255,0.75) 0 0.9px, transparent 1.3px);
-  background-size: 120px 90px, 160px 110px, 200px 140px, 90px 70px;
-  background-position: 12px 18px, 48px 36px, 80px 12px, 24px 52px;
+    radial-gradient(circle, rgb(255 255 255 / 95%) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle, rgb(255 255 255 / 80%) 0 1px, transparent 1.4px),
+    radial-gradient(circle, rgb(186 218 85 / 90%) 0 1.3px, transparent 1.8px),
+    radial-gradient(circle, rgb(255 255 255 / 75%) 0 0.9px, transparent 1.3px);
+  background-size:
+    120px 90px,
+    160px 110px,
+    200px 140px,
+    90px 70px;
+  background-position:
+    12px 18px,
+    48px 36px,
+    80px 12px,
+    24px 52px;
   mix-blend-mode: screen;
   opacity: 0.55;
 }
+
 .game-card-link:hover .art::after {
   opacity: 0.75;
 }
@@ -540,10 +602,12 @@ body {
   align-items: center;
   margin-left: 0.5rem;
   padding: 0.15rem 0.45rem;
-  border: 1px solid rgba(255, 211, 107, 0.65);
+  border: 1px solid rgb(255 211 107 / 65%);
   border-radius: 999px;
   color: #ffd36b;
-  font: 600 0.62rem "DM Mono", monospace;
+  font:
+    600 0.62rem 'DM Mono',
+    monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   vertical-align: middle;
@@ -552,7 +616,7 @@ body {
 /* ----------------------------------------------------------
    13. Responsive
    ---------------------------------------------------------- */
-@media (max-width: 860px) {
+@media (width <= 860px) {
   .hero {
     flex-direction: column;
     min-height: auto;
@@ -580,7 +644,7 @@ body {
   }
 }
 
-@media (max-width: 540px) {
+@media (width <= 540px) {
   .collection {
     padding-top: 32px;
     padding-bottom: 56px;

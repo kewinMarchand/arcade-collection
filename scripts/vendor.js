@@ -21,7 +21,10 @@ const inlineImports = (path) =>
 
 const tokensCss = readFileSync(join(UI, 'packages/tokens/generated/tokens.css'), 'utf8')
 const componentsCss = inlineImports('packages/css/index.css')
-writeFileSync(join(outDir, 'boilerplates-ui.css'), `@layer bui {\n${tokensCss}\n${componentsCss}\n}\n`)
+writeFileSync(
+  join(outDir, 'boilerplates-ui.css'),
+  `@layer bui {\n${tokensCss}\n${componentsCss}\n}\n`,
+)
 
 // Comportements vanilla.
 if (existsSync(join(UI, 'packages/vanilla/src'))) {

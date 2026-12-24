@@ -1,6 +1,5 @@
 # Runner
 
-
 ![Aperçu de Runner : un coureur lumineux saute par-dessus des obstacles néon](preview.svg)
 
 Jeu de course arcade : sautez et glissez pour éviter les obstacles et tenir la distance.

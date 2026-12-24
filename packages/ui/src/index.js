@@ -1,1 +1,1 @@
-export { mountGameFrame, createRepoLink } from './gameFrame.js';
+export { createRepoLink, mountGameFrame } from './gameFrame.js'

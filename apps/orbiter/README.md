@@ -1,6 +1,5 @@
 # Orbiter
 
-
 ![Aperçu de Orbiter : un lander néon alunit sur une plate-forme bonus](preview.svg)
 
 Lander de lune version néon : gravité, carburant limité et plates-formes d'alunissage bonus ×2 / ×3 / ×4. Chaque manche rend la gravité plus musclée.

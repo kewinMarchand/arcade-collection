@@ -1,6 +1,5 @@
 # Columns
 
-
 ![Aperçu de Columns : gemmes néon alignées dans une grille](preview.svg)
 
 Jeu de puzzle arcade : faites tomber des colonnes de gemmes et alignez les couleurs.

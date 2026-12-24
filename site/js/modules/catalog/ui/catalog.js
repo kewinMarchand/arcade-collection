@@ -3,6 +3,7 @@ import { latestOnly, STALE } from '/js/shared/latestOnly.js'
 import { localizePath, pageLocale } from '/js/shared/locale.js'
 import { fillPicture } from '/js/shared/picture.js'
 
+import { loadCatalogPage } from '../application/loadCatalogPage.js'
 import {
   clearFilters,
   countActiveFilters,
@@ -15,8 +16,6 @@ import {
 } from '../domain/catalogQuery.js'
 import { formatPrice } from '../domain/price.js'
 import { productHref } from '../domain/product.js'
-import { loadCatalogPage } from '../application/loadCatalogPage.js'
-
 import { activeFilters } from './activeFilters.js'
 import { attributeFacetsHtml, attributeInputId } from './attributeFacets.js'
 import { exposureLabel, formatResultsCount } from './labels.js'

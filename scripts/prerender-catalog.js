@@ -2,8 +2,6 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { prefixPath } from '/js/shared/locale.js'
-
 import { DEFAULT_QUERY, EXPOSURES, SIZES } from '/js/modules/catalog/domain/catalogQuery.js'
 import { formatPrice } from '/js/modules/catalog/domain/price.js'
 import {
@@ -13,6 +11,7 @@ import {
 } from '/js/modules/catalog/infrastructure/http/catalogTranslation.js'
 import { attributeFacetsHtml } from '/js/modules/catalog/ui/attributeFacets.js'
 import { exposureLabel, formatResultsCount } from '/js/modules/catalog/ui/labels.js'
+import { prefixPath } from '/js/shared/locale.js'
 
 import { fetchJson } from './apiFetch.js'
 import { labelsOf, pageLocales } from './prerender-locales.js'

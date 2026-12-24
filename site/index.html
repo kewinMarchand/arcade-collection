@@ -4,82 +4,244 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Arcade Collection — Collection de mini-jeux</title>
-    <meta name="description" content="Quinze mini-jeux néon gratuits, jouables dans le navigateur." />
+    <meta
+      name="description"
+      content="Quinze mini-jeux néon gratuits, jouables dans le navigateur."
+    />
     <link rel="canonical" href="https://kewinmarchand.github.io/arcade-collection/" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arcade Collection" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content="Arcade Collection — Collection de mini-jeux" />
-    <meta property="og:description" content="Quinze mini-jeux néon gratuits, jouables dans le navigateur." />
+    <meta
+      property="og:description"
+      content="Quinze mini-jeux néon gratuits, jouables dans le navigateur."
+    />
     <meta property="og:url" content="https://kewinmarchand.github.io/arcade-collection/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Arcade Collection — Collection de mini-jeux" />
-    <meta name="twitter:description" content="Quinze mini-jeux néon gratuits, jouables dans le navigateur." />
+    <meta
+      name="twitter:description"
+      content="Quinze mini-jeux néon gratuits, jouables dans le navigateur."
+    />
     <meta name="theme-color" content="#071018" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <style>
-      :root { --bg:#071018; --panel:#0b1622; --border:#1b3347; --text:#e8fbff; --muted:#9ab8c8; --lime:#bada55; }
-      * { box-sizing: border-box; }
-      body { margin: 0; font-family: "Space Grotesk", system-ui, sans-serif; color: var(--text); background: radial-gradient(1200px 500px at 10% -10%, #1a2a0d 0%, transparent 60%), radial-gradient(900px 400px at 100% 0%, #1e2a08 0%, transparent 55%), var(--bg); }
-      a { color: var(--lime); }
-      .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
-      header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
-      .brand { color: var(--text); text-decoration: none; font-weight: 700; letter-spacing: .04em; }
-      .brand span { color: var(--lime); }
-      .hero { padding: 28px 0 10px; }
-      .kicker { margin: 0 0 10px; color: var(--lime); font: 500 .72rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
-      h1 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; }
-      h1 span { color: var(--lime); }
-      .intro { margin: 0 0 18px; color: var(--muted); max-width: 60ch; }
-      .btn { display: inline-block; padding: .7rem 1rem; border: 1px solid #4a5d2b; border-radius: 999px; color: var(--text); text-decoration: none; background: #18230f; }
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; padding: 24px 0 40px; }
-      .card { display: block; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: linear-gradient(180deg, #0d1b29, #09131d); color: inherit; text-decoration: none; }
-      .card h2 { margin: 0 0 6px; font-size: 1.05rem; }
-      .card h2 span { color: var(--lime); }
-      .card p { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.5; }
-      footer { border-top: 1px solid #ffffff12; color: var(--muted); font: 500 .7rem "DM Mono", monospace; letter-spacing: .05em; padding: 18px 0 28px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      :root {
+        --bg: #071018;
+        --panel: #0b1622;
+        --border: #1b3347;
+        --text: #e8fbff;
+        --muted: #9ab8c8;
+        --lime: #bada55;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(1200px 500px at 10% -10%, #1a2a0d 0%, transparent 60%),
+          radial-gradient(900px 400px at 100% 0%, #1e2a08 0%, transparent 55%), var(--bg);
+      }
+      a {
+        color: var(--lime);
+      }
+      .wrap {
+        width: min(1160px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 0;
+      }
+      .brand {
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .brand span {
+        color: var(--lime);
+      }
+      .hero {
+        padding: 28px 0 10px;
+      }
+      .kicker {
+        margin: 0 0 10px;
+        color: var(--lime);
+        font:
+          500 0.72rem 'DM Mono',
+          monospace;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+      }
+      h1 span {
+        color: var(--lime);
+      }
+      .intro {
+        margin: 0 0 18px;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.7rem 1rem;
+        border: 1px solid #4a5d2b;
+        border-radius: 999px;
+        color: var(--text);
+        text-decoration: none;
+        background: #18230f;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        padding: 24px 0 40px;
+      }
+      .card {
+        display: block;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: linear-gradient(180deg, #0d1b29, #09131d);
+        color: inherit;
+        text-decoration: none;
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 1.05rem;
+      }
+      .card h2 span {
+        color: var(--lime);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+      footer {
+        border-top: 1px solid #ffffff12;
+        color: var(--muted);
+        font:
+          500 0.7rem 'DM Mono',
+          monospace;
+        letter-spacing: 0.05em;
+        padding: 18px 0 28px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
         <a class="brand" href="./"><span>Arcade</span> GAMES</a>
-        <a href="https://github.com/kewinMarchand/arcade-collection" target="_blank" rel="noopener noreferrer">Code source</a>
+        <a
+          href="https://github.com/kewinMarchand/arcade-collection"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Code source</a
+        >
       </header>
       <main>
         <section class="hero" aria-labelledby="hero-title">
           <p class="kicker">Quinze jeux — Zéro installation</p>
           <h1 id="hero-title">Arcade Collection<br /><span>L'arcade dans le navigateur.</span></h1>
-          <p class="intro">Collection de quinze mini-jeux néon jouables directement dans le navigateur. Choisissez un jeu et lancez une partie.</p>
+          <p class="intro">
+            Collection de quinze mini-jeux néon jouables directement dans le navigateur. Choisissez
+            un jeu et lancez une partie.
+          </p>
           <a class="btn" href="#jeux">Voir les jeux</a>
         </section>
         <section id="jeux" aria-label="Les jeux">
           <div class="grid">
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/invaders/"><h2><span>Arcade</span> Invaders</h2><p>Défendez votre base contre des vagues d'envahisseurs.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/breaker/"><h2><span>Arcade</span> Breaker</h2><p>Cassez les briques et gardez la balle en jeu.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/columns/"><h2><span>Arcade</span> Columns</h2><p>Alignez des gemmes pour déclencher des réactions en chaîne.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/drift/"><h2><span>Arcade</span> Drift</h2><p>Évitez les obstacles et récoltez les orbes sur le circuit.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/runner/"><h2><span>Arcade</span> Runner</h2><p>Sautez et glissez pour tenir la distance.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/defender/"><h2><span>Arcade</span> Defender</h2><p>Orientez le bouclier pour intercepter les photons.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/mines/"><h2><span>Arcade</span> Black Holes</h2><p>Explorez les secteurs spatiaux et repérez les trous noirs.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/snake/"><h2><span>Arcade</span> Serpent</h2><p>Grandissez sans vous mordre.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/orbiter/"><h2><span>Arcade</span> Orbiter</h2><p>Alunissez en douceur : gravité, carburant et précision.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/maze/"><h2><span>Arcade</span> Maze</h2><p>Mangez les pastilles, échappez aux fantômes, passez au niveau suivant.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/pong/"><h2><span>Arcade</span> Pong</h2><p>Renvoyez la balle, marquez des points, premier à 11.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/strike/"><h2><span>Arcade</span> Strike</h2><p>Abattez les vaisseaux avant qu'ils ne vous atteignent.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/breach/"><h2><span>Arcade</span> Breach</h2><p>FPS néon en vue subjective : infiltrez le secteur et éliminez les drones.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/jumper/"><h2><span>Arcade</span> Jumper</h2><p>Sautez de plateforme en plateforme et atteignez le portail.</p></a>
-            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/sorter/"><h2><span>Arcade</span> Sorter</h2><p>Triez les modules identiques et expédiez les conteneurs.</p></a>
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/invaders/"
+              ><h2><span>Arcade</span> Invaders</h2>
+              <p>Défendez votre base contre des vagues d'envahisseurs.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/breaker/"
+              ><h2><span>Arcade</span> Breaker</h2>
+              <p>Cassez les briques et gardez la balle en jeu.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/columns/"
+              ><h2><span>Arcade</span> Columns</h2>
+              <p>Alignez des gemmes pour déclencher des réactions en chaîne.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/drift/"
+              ><h2><span>Arcade</span> Drift</h2>
+              <p>Évitez les obstacles et récoltez les orbes sur le circuit.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/runner/"
+              ><h2><span>Arcade</span> Runner</h2>
+              <p>Sautez et glissez pour tenir la distance.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/defender/"
+              ><h2><span>Arcade</span> Defender</h2>
+              <p>Orientez le bouclier pour intercepter les photons.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/mines/"
+              ><h2><span>Arcade</span> Black Holes</h2>
+              <p>Explorez les secteurs spatiaux et repérez les trous noirs.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/snake/"
+              ><h2><span>Arcade</span> Serpent</h2>
+              <p>Grandissez sans vous mordre.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/orbiter/"
+              ><h2><span>Arcade</span> Orbiter</h2>
+              <p>Alunissez en douceur : gravité, carburant et précision.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/maze/"
+              ><h2><span>Arcade</span> Maze</h2>
+              <p>Mangez les pastilles, échappez aux fantômes, passez au niveau suivant.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/pong/"
+              ><h2><span>Arcade</span> Pong</h2>
+              <p>Renvoyez la balle, marquez des points, premier à 11.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/strike/"
+              ><h2><span>Arcade</span> Strike</h2>
+              <p>Abattez les vaisseaux avant qu'ils ne vous atteignent.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/breach/"
+              ><h2><span>Arcade</span> Breach</h2>
+              <p>FPS néon en vue subjective : infiltrez le secteur et éliminez les drones.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/jumper/"
+              ><h2><span>Arcade</span> Jumper</h2>
+              <p>Sautez de plateforme en plateforme et atteignez le portail.</p></a
+            >
+            <a class="card" href="https://kewinmarchand.github.io/arcade-collection/apps/sorter/"
+              ><h2><span>Arcade</span> Sorter</h2>
+              <p>Triez les modules identiques et expédiez les conteneurs.</p></a
+            >
           </div>
         </section>
       </main>
       <footer>
-        <span><span style="color:var(--lime)">Arcade</span> GAMES — Collection de mini-jeux</span>
+        <span><span style="color: var(--lime)">Arcade</span> GAMES — Collection de mini-jeux</span>
         <span><a href="https://kewinmarchand.github.io/arcade-collection/">Site principal</a></span>
       </footer>
     </div>

@@ -51,7 +51,7 @@ body.game {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 16px 20px 16px;
+  padding: 16px 20px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -118,14 +118,27 @@ body.game {
   font-weight: 900;
   letter-spacing: 0.14em;
   line-height: 1.1;
-  text-shadow: 0 0 12px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 53%, transparent), 0 0 24px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 30%, transparent);
+  text-shadow:
+    0 0 12px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 53%, transparent),
+    0 0 24px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 30%, transparent);
   text-align: center;
   animation: arcade-title-pulse 3.6s ease-in-out infinite;
 }
 
 @keyframes arcade-title-pulse {
-  0%, 100% { text-shadow: 0 0 12px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 53%, transparent), 0 0 24px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 30%, transparent); }
-  50% { text-shadow: 0 0 16px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 70%, transparent), 0 0 34px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 40%, transparent), 0 0 50px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 18%, transparent); }
+  0%,
+  100% {
+    text-shadow:
+      0 0 12px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 53%, transparent),
+      0 0 24px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 30%, transparent);
+  }
+
+  50% {
+    text-shadow:
+      0 0 16px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 70%, transparent),
+      0 0 34px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 40%, transparent),
+      0 0 50px color-mix(in srgb, var(--bui-color-primary, #69ffe1) 18%, transparent);
+  }
 }
 
 .arcade-frame__subtitle {
@@ -176,13 +189,28 @@ body.game {
   align-items: center;
   justify-content: center;
   padding: 12px;
-  box-shadow: 0 0 0 1px #69ffe110, 0 0 28px #69ffe10d, inset 0 0 40px #00100866;
+  box-shadow:
+    0 0 0 1px #69ffe110,
+    0 0 28px #69ffe10d,
+    inset 0 0 40px #00100866;
   animation: arcade-screen-glow 4s ease-in-out infinite;
 }
 
 @keyframes arcade-screen-glow {
-  0%, 100% { box-shadow: 0 0 0 1px #69ffe110, 0 0 24px #69ffe10a, inset 0 0 40px #00100866; }
-  50% { box-shadow: 0 0 0 1px #69ffe118, 0 0 36px #69ffe114, inset 0 0 50px #00100855; }
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px #69ffe110,
+      0 0 24px #69ffe10a,
+      inset 0 0 40px #00100866;
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px #69ffe118,
+      0 0 36px #69ffe114,
+      inset 0 0 50px #00100855;
+  }
 }
 
 .arcade-screen > canvas,
@@ -234,60 +262,64 @@ body.game {
   max-width: 100%;
 }
 
-@media (max-width: 980px) {
+@media (width <= 980px) {
   .arcade-frame__body {
     grid-template-columns: minmax(160px, 220px) minmax(0, 1fr) minmax(160px, 220px);
     gap: 12px;
   }
+
   .arcade-frame {
     padding: 14px 16px;
     gap: 14px;
   }
 }
 
-@media (max-width: 720px) {
+@media (width <= 720px) {
   body.game {
     height: 100dvh;
     max-height: 100dvh;
     overflow: hidden;
   }
+
   .arcade-frame {
     height: 100dvh;
     max-height: 100dvh;
     padding: 10px 12px 12px;
     gap: 10px;
   }
+
   .arcade-frame__body {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
     gap: 10px;
     overflow: hidden;
   }
+
   .arcade-side--left {
     order: 1;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
+    flex-flow: row nowrap;
+    overflow: auto hidden;
     max-height: 20vh;
   }
+
   .arcade-screen {
     order: 2;
     min-height: 0;
     padding: 8px;
   }
+
   .arcade-side--right {
     order: 3;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
+    flex-flow: row nowrap;
+    overflow: auto hidden;
     max-height: 20vh;
   }
+
   .arcade-side > .arcade-panel--slot {
     flex: 0 0 auto;
     min-width: 160px;
   }
+
   .arcade-side > .arcade-panel--slot:only-child {
     flex: 1 1 auto;
     min-width: 0;

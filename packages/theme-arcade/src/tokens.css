@@ -19,7 +19,7 @@
   --bui-color-surface-muted: #0c1a22;
   --bui-color-border: #253842;
   --bui-color-border-subtle: #182635;
-  --bui-color-backdrop: rgb(4 16 18 / 0.7);
+  --bui-color-backdrop: rgb(4 16 18 / 70%);
 
   /* Couleurs d'accent Arcade */
   --bui-color-primary: #69ffe1;
@@ -34,10 +34,9 @@
   --bui-color-secondary-surface-subtle: #31101f;
   --bui-color-secondary-surface: #3d1528;
   --bui-color-secondary-surface-strong: #4c1a33;
-
   --bui-color-error: #ff5f6d;
   --bui-color-error-surface: #33121a;
-  --bui-color-success: #BADA55;
+  --bui-color-success: #bada55;
   --bui-color-success-surface: #1c2410;
   --bui-color-info: #3a86ff;
   --bui-color-info-surface: #101f3d;
@@ -45,8 +44,8 @@
   --bui-color-warning-surface: #2c2210;
 
   /* Typographie */
-  --bui-font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
-  --bui-font-family-mono: "DM Mono", ui-monospace, monospace;
+  --bui-font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --bui-font-family-mono: 'DM Mono', ui-monospace, monospace;
 
   /* Espacements, tailles, radii, ombres, focus, motion */
   --bui-font-size-h1: 40px;
@@ -80,9 +79,9 @@
   --bui-size-icon-lg: 24px;
   --bui-radius-md: 10px;
   --bui-radius-full: 9999px;
-  --bui-shadow-sm: 0 8px 30px rgba(0, 0, 0, 0.45);
-  --bui-shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.45);
-  --bui-shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.5);
+  --bui-shadow-sm: 0 8px 30px rgb(0 0 0 / 45%);
+  --bui-shadow-lg: 0 8px 30px rgb(0 0 0 / 45%);
+  --bui-shadow-xl: 0 20px 40px rgb(0 0 0 / 50%);
   --bui-focus-width: 3px;
   --bui-focus-offset: 2px;
   --bui-motion-duration: 180ms;
@@ -101,7 +100,7 @@
   --bui-z-index-skip-link: 1500;
 }
 
-[data-a11y-mode="enhanced"] {
+[data-a11y-mode='enhanced'] {
   --bui-font-size-h1: 50px;
   --bui-font-size-h2: 35px;
   --bui-font-size-h3: 28px;
