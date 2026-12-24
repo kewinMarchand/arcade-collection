@@ -1,6 +1,7 @@
 import * as THREE from 'https://esm.sh/three@0.160.0'
 
 import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
+import { minimapAngle } from './game-logic.js'
 
 ;(() => {
   let host
@@ -753,6 +754,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     [12, 11],
   ].forEach((pos, i) => spawnEnemy(pos[0], pos[1], i))
 
+  const START_YAW = -Math.PI / 2
   const state = {
     running: false,
     over: false,
@@ -760,7 +762,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     health: 100,
     ammo: 24,
     reserve: 72,
-    yaw: Math.PI * 0.75,
+    yaw: START_YAW,
     pitch: 0,
     keys: Object.create(null),
     lastShot: 0,
@@ -882,7 +884,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     state.health = 100
     state.ammo = 24
     state.reserve = 72
-    state.yaw = Math.PI * 0.75
+    state.yaw = START_YAW
     state.pitch = 0
     state.reloading = false
     state.reloadT = 0
@@ -937,6 +939,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
       overlay.classList.add('hidden')
     } else {
       state.running = false
+      state.keys = Object.create(null)
       if (!state.over && !state.won)
         setOverlay(
           true,
@@ -1309,7 +1312,7 @@ import { mountGameFrame } from '../../packages/ui/src/gameFrame.js'
     const py = oy + (camera.position.z / cell - 0.5) * cs + cs / 2
     const dir = new THREE.Vector3()
     camera.getWorldDirection(dir)
-    const ang = Math.atan2(dir.x, dir.z)
+    const ang = minimapAngle(dir)
     mmCtx.save()
     mmCtx.translate(px, py)
     mmCtx.rotate(ang)
